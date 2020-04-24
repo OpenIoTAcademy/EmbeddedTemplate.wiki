@@ -44,47 +44,32 @@ if (condition)
 ```
 ### 4. Girinti (Indentation)
 
-   Intendation icin 4 bosluk(space) karakteri kullanilmamalidir. Kesinlikle TAB kullanilMAmalidir.
+Intendation icin 4 bosluk(space) karakteri kullanilmamalidir. Kesinlikle TAB kullanilMAmalidir.
 
-   
+```
+void function(void)
+{
+    if (condition)
+    {
+    }
+}
+```
 
-   void function(void)
+_Modern IDE'ler TAB'lari bosluk karakteri ile otomatik degistirecek opsiyonlari sunmaktadir, ayrica bir TAB'in kac bosluk karakteri ile degistirilmesi gerektigi secilebilmektedir. Burada TAB, 4 bosluk karakteri ile degistirilecek sekilde ayarlarin yapilmasi gerekmektedir._
 
-   {
+switch case'lerde case switch'in alt alani oldugu icin, tutarlilik acisindan case anahtar kelimesi icin switch den sonra tekrar bir indentation eklenmelidir. Ayrica break, case'den sonra tekrar bir intendation a sahip olmalidir.
 
-   ​    if (condition)
-
-   ​    {
-
-   ​        // Do something
-
-   ​    }
-
-   }
-
-   
-
-   *Modern derleyiciler TAB'lari bosluk karakteri ile otomatik degistirecek opsiyonlari sunmaktadir, ayrica bir TAB'in kac bosluk karakteri ile degistirilmesi gerektigi secilebilmektedir. Burada TAB, 4 bosluk karakteri ile degistirilecek sekilde ayarlarin yapilmasi gerekmektedir.*
-
-   
-
-   switch case'lerde case switch'in alt alani oldugu icin, tutarlilik acisindan case anahtar kelimesi icin switch den sonra tekrar bir indentation eklenmelidir. Ayrica break, case'den sonra tekrar bir intendation a sahip olmalidir.
-
-   
-
-   switch (expression)
-
-   {
-
-   ​    case constant1:
-
-   ​        break;
-
-   ​    case constant2:
-
-   ​        break;
-
-   }
+```
+switch (expression)
+{
+    case constant1:
+        break;
+​    case constant2:
+​        break;
+    default:
+        break;
+}
+```
 
 ### 5. Bosluklar
 
