@@ -42,8 +42,8 @@ if (condition)
     return 0;
 }
 ```
-### 4. Girinti (Indentation)
 
+### 4. Girinti (Indentation)
 Intendation icin 4 bosluk(space) karakteri kullanilmamalidir. Kesinlikle TAB kullanilMAmalidir.
 
 ```
@@ -72,201 +72,143 @@ switch (expression)
 ```
 
 ### 5. Bosluklar
+Her keyword ve operand/operator arasinda bosluk birakilmalidir. 
 
-   Her keyword ve operand/operator arasinda bosluk birakilmalidir. 
-
-   for (int i = 0; i < 10; i++) 
-
-   {
-
-   ​    if (i % 2 == 0)  { }
-
-   }
+```
+for (int i = 0; i < 10; i++) 
+{
+    if (i % 2 == 0)  { }
+}
+```
 
 ### 6. Isimlendirme
+Degiskenler ve fonksiyonlar icin isimlendirmeler Camel Case formatinda olmalidir boylece birden fazla kelimeden olusan isimlerde kelimeler kolayca ayirt edilebilir.
 
-   Degiskenler ve fonksiyonlar icin isimlendirmeler Camel Case formatinda olmalidir boylece birden fazla kelimeden olusan isimlerde kelimeler kolayca ayirt edilebilir. (Kelimeler alt cizgi ile de ayrilabilirdi ama alt cizgi bazi araclarda bosluk gibi gorunebilmekte ve okunabilirligi zorlastirmaktadir.)
+Isimlendirmeler de okunabilirligi dusuren kisaltmalar (e.g. memcmp) ya da yaygin kullanilsa da anlam belirtmeyen isimler (i ve j gibi) isimlendirmeler kullanilmamalidir.
 
-   
+Isimlendirmeler olabilidigince acik olmalidir, uzun olmasi problem degildir, self-commenting code extradan herhangi bir aciklamaya dahi ihtiyac duymadan anlasilabilir olmalidir. 
 
-   Isimlendirmeler de okunabilirligi dusuren kisaltmalar (e.g. memcmp) ya da yaygin kullanilsa da anlam belirtmeyen isimler (i ve j gibi) isimlendirmeler kullanilmamalidir.
+Dosyaya ozgu (static/private) nesneler kucuk harfle baslamalidir. 
 
-   
-
-   Isimlendirmeler olabilidigince acik olmalidir, uzun olmasi problem degildir, self-commenting code extradan herhangi bir aciklamaya dahi ihtiyac duymadan anlasilabilir olmalidir. 
-
-   
-
-   Dosyaya ozgu (static/private) nesneler kucuk harfle baslamalidir. 
-
+```
    static void getUartHWInstance(void)
-
    {
-
    ​    int index;
-
    ​    int stateForCase;
-
    }
-
-   Tum projeden erisilebilir (public) degiskenler buyuk harfler ile baslamalidir. 
-
-   void UartSend()
-
-   {
-
+```
    
+Tum projeden erisilebilir (public) degiskenler buyuk harfler ile baslamalidir. 
 
+```
+   void UartSend()
+   {
    }
+```
 
-   Projeler hiyerarsiye ve modulleri iceren tasarimsal bloklara sahip olabilir bu durumda her bir katman alt cizgi ile ayrilabilir. 
+Projeler hiyerarsiye ve modulleri iceren tasarimsal bloklara sahip olabilir bu durumda her bir katman alt cizgi ile ayrilabilir. 
 
+```
    void Kernel_FWUpgrade_StartDownload()
-
    {
-
    }
+```
 
-   Constant degiskenler yine Camel Case formatinda olmalidir ama yerel bir nesne de olsa buyuk harf ile baslamalidir. Sadece eger fonksiyon parametresi ise kucuk harf ile baslayabilir. 
+Constant degiskenler yine Camel Case formatinda olmalidir ama yerel bir nesne de olsa buyuk harf ile baslamalidir. Sadece eger fonksiyon parametresi ise kucuk harf ile baslayabilir. 
 
+```
    void function (int valInt, const char* valConstChar)
-
    {
-
    ​    const unsigned int ConstantVal = 0xFFFFFFFF;
-
    ​    int nonConstantVal;
-
    }
+```
 
-   C definelari ve macrolar tamamen buyuk harfler ile tanimlanmalidir. 
+C definelari ve macrolar tamamen buyuk harfler ile tanimlanmalidir. 
 
+```
    #define XMODEM_STX		0x2
 
    #define GET_FIELD_OFFSET(...)
+```
 
 ### 7. Fonksiyonlardan Geri Donus
 
-   Eger bir fonksiyon herhangi bir dinamik kaynak yaratmiyor ve yonetmiyorsa, herhangi bir anda(ornegin hata) fonksiyondan return anahtar kelimesi ile geri donebilir. 
+Eger bir fonksiyon herhangi bir dinamik kaynak yaratmiyor ve yonetmiyorsa, herhangi bir anda(ornegin hata) fonksiyondan return anahtar kelimesi ile geri donebilir. 
 
-   Aksi halde fonksiyonlar tum yaratilan kaynaklari iade edecegi bir block olusturmali ve hata durumunda goto anahtar kelimesi once kaynaklari iade etmeli sonra da hata mesaji donmeli.
+Aksi halde fonksiyonlar tum yaratilan kaynaklari iade edecegi bir block olusturmali ve hata durumunda goto anahtar kelimesi once kaynaklari iade etmeli sonra da hata mesaji donmeli.
 
+```
    int function()
-
    {
-
    ​    uint8* data1;
-
    ​    uint8* data2;
-
    ​    uint8* data3;
-
    ​    int result;
 
-   
-
    ​    data1 = malloc(10);
-
    ​    if (data1 == NULL)
-
    ​    {
-
    ​        result = -1;
-
    ​        goto error;
-
    ​    }
-
-   
 
    ​    data2 = malloc(10);
-
    ​    if (data2 == NULL)
-
    ​    {
-
    ​        result = -2;
-
    ​        goto error;
-
    ​    }
 
-   
-
    ​    data3 = malloc(10);
-
    ​    if (data3 == NULL)
-
    ​    {
-
    ​        result = -3;
-
    ​        goto error;
-
    ​    }
 
    ​    return 0;
 
    error:
-
       if (data1 != NULL)
-
       {
-
    ​        free(data1);
-
       }
-
       if (data2 != NULL)
-
       {
-
    ​        free(data2);
-
       }
-
-   
-
       if (data3 != NULL)
-
       {
-
    ​        free(data3);
-
       }
-
      return result;
-
    }
-
+```
    
 
 ### 8. Header File Guards
 
-   Header (.h) dosyalari pre-processor koruyuculara sahip olmalidir. 
+Header (.h) dosyalari pre-processor koruyuculara sahip olmalidir. 
 
-   Ornegin dosya adi DrvUart ise asagidaki gibi olmalidir. 
+Ornegin dosya adi DrvUart ise asagidaki gibi olmalidir. 
 
-   
-
+```
    #ifndef __DRV_UART_H
-
    #define __DRV_UART_H
-
-   
 
    /* Header content here */
 
-   
-
    #endif /* __DRV_UART_H */
+```
 
 ### 9. Yorumlar
 
-    Tum yorumlar sadece /* ile baslamali ve */ ile bitmelidir. // ile baslayan yorumlar olmamalidir.
+Tum yorumlar sadece /* ile baslamali ve */ ile bitmelidir. // ile baslayan yorumlar olmamalidir.
 
+```
     void function (void)
     {
     ​    /* Comments Here */
     }
-
+```
