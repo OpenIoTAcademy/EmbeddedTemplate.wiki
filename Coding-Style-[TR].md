@@ -132,6 +132,89 @@ C definelari ve macrolar tamamen buyuk harfler ile tanimlanmalidir.
    #define GET_FIELD_OFFSET(...)
 ```
 
+### 6. Standard (Built-In) Degisken Tip Kullanimi
+C programlama dili built-in tiplere (char, int, short ) sahiptir ama bu tipler tasinabilir degildir ornegin int turunun buyuklugu islemciden islemciye degisebilir. 
+Bu nedenle integer tipler "stdint.h"'den kullanilmalidir ve tip buyukleri dogrudan gosterilmelidir.
+
+```
+#include <stdint.h>
+
+- int8_t   : 8 bit signed
+- uint8_t  : 8 bit unsigned
+- int16_t  : 16 bit signed
+- uint16_t : 16 bit unsigned
+- int32_t  : 32 bit signed
+- uint32_t : 32 bit unsigned
+- int64_t  : 64 bit signed
+- uint64_t : 64 bit unsigned
+
+```
+
+### 6. Boolean Tipler
+"stdbool.h" dan bool tipi integer tipler yerine boolean islemlerinde kullanilabilir. 
+
+Diger taraftan boolean kontrollerde tekrardan true/false ile karsilastirma yapilmamalidir.
+Ornegin
+
+```
+bool bVar;
+if (bVar == true)
+{
+}
+```
+
+yerine 
+```
+if (bVar)
+{
+}
+```
+
+yapilabilir. Boylece iki boolean operasyon (bVar == true ve if (true/false)) yerine tek boolean (if (true/false)) islem yapilacaktir.
+
+### 7. Static Keyword
+C Programlama dilinde dili kucuk tutma amacli kisitli sayida keyword farkli amaclar ile kullanilabilmektedir. 
+
+Ornegin static keywordu yerel bir nesneyi static/global nesne olarak tanimlamaya yarar.
+
+```
+void function (void)
+{
+    static uint32_t staticVar;
+    uint32_t autoVar;
+}
+```
+
+Ama static kelimesi global scope'da farkli bir anlamda kullanilir. Global scope te tum nesneler zaten statiktir.
+
+```
+static uint32_t globalVar1;
+uint32_t globalVar2;
+
+static void function1(void)
+{
+}
+
+void function1(void)
+{
+}
+```
+
+yukaridaki ornekte tum nesneler statiktir ve uygulama yasadikca yasarlar. static anahtar sozcugu burada statikten ziyade bir nesneyi o dosyaya ozgu yani private yapmak ve disardan erisime kapatmak icin kullanilir. Yuksek seviyeli dillerde bunun icin anahtar kelimeler vardir; ornegin public ve private anahtar kelimeleri. Bu keyword'ler C ye uyarlayip anlam karmasikligini onlenmelidir.
+
+```
+#define PRIVATE static
+#define PUBLIC
+
+PRIVATE void privateFunction()
+{
+}
+
+PUBLIC void publicFunction()
+{
+}
+```
+
 ### 7. Fonksiyonlardan Geri Donus
 
 Eger bir fonksiyon herhangi bir dinamik kaynak yaratmiyor ve yonetmiyorsa, herhangi bir anda(ornegin hata) fonksiyondan return anahtar kelimesi ile geri donebilir. 
@@ -186,7 +269,6 @@ Aksi halde fonksiyonlar tum yaratilan kaynaklari iade edecegi bir block olusturm
    }
 ```
    
-
 ### 8. Header File Guards
 
 Header (.h) dosyalari pre-processor koruyuculara sahip olmalidir. 
@@ -221,8 +303,8 @@ Ornekler asagidaki gibidir.
 Dosya Headeri
 ```
 /**
- * @file Uart.h
- * @brief Uart Driver Interface
+ * @file FeatureXXX.h
+ * @brief Feature XXX Interface
  *
  */
 ```
