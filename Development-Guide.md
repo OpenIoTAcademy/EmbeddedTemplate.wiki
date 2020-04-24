@@ -78,14 +78,25 @@ Good job!
 
 Are you a lazy guy and is this guide is long to read for you! Do not worry,! Following items are summary of summary for you.
 
+
 > git clone https://github.com/OpenIoTAcademy/<REPO_NAME>.git
+
 > git checkout -b {NEW_BRANCH_NAME}
+
 > make unittest TEST_MODULE={PATH_OF_YOUR_MODULE}
+
 > make check_all
+
 > git commit -am "T-{TicketNo} : Your comments for changes"
+
 > git pull --rebase origin master
+
 > git push origin {LOCAL_BRANCH}:{REMOTE_BRANCH}
+
 > Create a Pull Request in GITHUB using "New Pull Request" button in the main page. 
+
 > Wait to pass CI Tests
+
 > Fix all Code review issues and close the Code Review. 
+
 > That's all! You are done!
