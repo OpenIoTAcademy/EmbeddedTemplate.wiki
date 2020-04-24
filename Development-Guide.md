@@ -66,8 +66,6 @@ Do not squash fix commits until code review done.
 
 Good boy, you have done whatever asked. As a gift, Gods closed your code review.
 
-![img](https://camo.githubusercontent.com/82e5a79d430b3fc59d015478e22bb67668612196/68747470733a2f2f656b38776878652e636c6f7564696d672e696f2f732f63646e2f782f68747470733a2f2f7777772e676974626f6f6b2e636f6d2f636f6e74656e742f626f6f6b2f702d6f732f702d6f732f4343436c6f73654c696e6b2e706e673f763d31352e312e30)
-
 Well done. You have successfully completed your task.
 
 You can go home and take a rest now. We will merge your changes into *Open IoT Academy* master branch.
