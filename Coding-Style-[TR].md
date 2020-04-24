@@ -212,3 +212,46 @@ Tum yorumlar sadece /* ile baslamali ve */ ile bitmelidir. // ile baslayan yorum
     ​    /* Comments Here */
     }
 ```
+
+### 10. Dosya ve Fonksiyon Headerlari
+Koddan API a dair otomatik dokumantasyon hazirlamak icin Dosya ve Fonksiyon headerlari doxygen sitilinde olmalidirlar. 
+
+Ornekler asagidaki gibidir.
+
+Dosya Headeri
+```
+/**
+ * @file Uart.h
+ * @brief Uart Driver Interface
+ *
+ */
+```
+
+Fonksiyon Headeri
+```
+/**
+ * @brief This function does something
+ *
+ * @param arg1 Argument 1
+ * @param arg2 Argument 2
+ * @param arg3[out] Argument 3 to get something out
+ *
+ * @retval 0 if success
+ * @retval 1 if case 1 fails
+ * @retval 2 if case 2 fails
+ */
+int function(char arg1, int arg2, int* arg3)
+{
+    if (fail1)
+    {
+        return -1;
+    }
+
+    if (fail2)
+    {
+        return -2;
+    }
+
+    return 0;
+}
+```
