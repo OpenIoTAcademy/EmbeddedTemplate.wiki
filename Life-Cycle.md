@@ -1,5 +1,3 @@
-# Open IoT Academy Software Development Life Cycle: V Model of Development
-
 Open IoT Academy is an open-source organisation and produces high assurance and high-quality software for IoT.
 
 For these purposes, Open IoT Academy uses **V Model of Development Life Cycle** for its open-source development. 
